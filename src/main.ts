@@ -17,8 +17,12 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, { cors: true });
   useContainer(app.select(AppModule), { fallbackOnErrors: true });
   app.enableCors({
-    origin: ['http://localhost:3000', 'http://localhost:3001'],
+    options: {
+      origin: '*',
+      port: 3000,
+    },
   });
+
   const configService = app.get(ConfigService<AllConfigType>);
 
   app.enableShutdownHooks();
